@@ -86,22 +86,42 @@ The build copies `SDL2.dll` (Windows) and the Material Symbols icon font next to
 | `platform/shim_*.c` | SDL2 renderer, input, file system, dialogs |
 | `imgui/` | Dear ImGui v1.91.0, SDL2 backend only, trimmed |
 | `test/` | Unit tests |
-| `doc/` | Original 1992 DOS tool, LOAD2, and BLIMP documentation |
+| `tools/wiki/` | Generator and prose fragments for this wiki's Keyboard Reference |
+| `doc/` | Original DOS tool / LOAD2 / BLIMP reference — **gitignored, not in a clone** |
 
-## Reference material in the repo
+## Reference material
 
-`doc/` carries the original sources these features were reverse-engineered from:
+The features here were reverse-engineered from the original Williams/Midway
+sources — the 1992 Image Tool (`it.hlp`, `itimg.asm`, `it3d.asm`), LOAD2
+(`load2.c`, `load2.hlp`, `zcom.c`, which the [packing verifier](LOAD2-Verification)
+mirrors), BLIMP, and the Williams DMA hardware documents.
 
-- `doc/it/` — the original Image Tool (`it.hlp`, `itimg.asm`, `it3d.asm`, …)
-- `doc/load2/` — LOAD2 (`load2.c`, `load2.hlp`, `zcom`), the rules the [packing verifier](LOAD2-Verification) mirrors
-- `doc/blimp/` — BLIMP documentation
-- `DMA.txt` / `DMA2.txt` in the repo root — the Williams DMA hardware documents
+> **These are not in the repository.** `doc/` is gitignored, so a fresh clone
+> will not contain them — the file references in the source comments point at a
+> local reference tree, not at something you can check out. The one piece that
+> *does* ship is the DMA #2 hardware document, embedded in the app: press `h`
+> and scroll to the DMA2 section.
 
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/junkwax/midway-imgtool/blob/SDL-main/CONTRIBUTING.md) and [AGENTS.md](https://github.com/junkwax/midway-imgtool/blob/SDL-main/AGENTS.md).
 
 CI at `.github/workflows/c-cpp.yml` build-verifies every pull request. Tagged pushes (`v*`) publish a Release, using the matching `## [vX.Y.Z]` section of `CHANGELOG.md` as the release body — so keep changelog anchors in exactly that form.
+
+### Editing the Keyboard Reference
+
+[Keyboard Reference](Keyboard-Reference) is the one wiki page that is **generated**, not hand-edited. Its tables come from `g_help_text` in `platform/ui_modals.cpp`, so the wiki cannot contradict the shortcut list that ships in the binary.
+
+To change a shortcut's documentation, edit the help text. `.github/workflows/wiki-sync.yml` republishes the page on push to `SDL-main`.
+
+```bash
+python tools/wiki/gen_keyboard_reference.py --out wiki/Keyboard-Reference.md
+python tools/wiki/gen_keyboard_reference.py --check --out wiki/Keyboard-Reference.md
+```
+
+The help text is a fixed-column console layout, and the generator parses it accordingly: descriptions begin at column 23, and a key that outgrows its column pushes the description right. If you add an entry whose key runs into the description, the generator **fails loudly** rather than publishing a mangled table. Give it at least three spaces, or let it land on column 23.
+
+Every other wiki page is hand-written and freely editable in the browser.
 
 ## Status
 

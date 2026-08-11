@@ -1,7 +1,7 @@
 <!-- Generated from platform/ui_modals.cpp (g_help_text) by
      tools/wiki/gen_keyboard_reference.py. Edits to the tables below
      will be overwritten. Change the help text instead; the surrounding
-     prose lives in doc/wiki/Keyboard-Reference.{header,footer}.md. -->
+     prose lives in tools/wiki/Keyboard-Reference.{header,footer}.md. -->
 
 # Keyboard Reference
 
@@ -172,4 +172,4 @@ Marked**, **World Sequence**, **Split Row**, **Auto Y**, **Eye/Borders**,
 *This page is generated from `platform/ui_modals.cpp`. To correct a shortcut,
 edit the help text there rather than this page — a wiki edit to the generated
 tables will be overwritten on the next push. The prose sections come from
-`doc/wiki/Keyboard-Reference.header.md` and `.footer.md`.*
+`tools/wiki/Keyboard-Reference.header.md` and `.footer.md`.*

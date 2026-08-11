@@ -85,7 +85,7 @@ The `PPP>` directive in a LOD supplies the bits-per-pixel value the [LOAD2 verif
 
 ## Williams DMA #2
 
-The hardware that MK/NBA-era games used to blit sprites, and the reason several IMG constraints exist. The full original document — *"THE BRAND SPANKING NEW DMA (#2)"*, Keep Enterprises, January 1992, Rev 1.5 — ships inside the app: press **`h`** and scroll to the DMA2 section. `DMA.txt` and `DMA2.txt` also sit in the repo root.
+The hardware that MK/NBA-era games used to blit sprites, and the reason several IMG constraints exist. The full original document — *"THE BRAND SPANKING NEW DMA (#2)"*, Keep Enterprises, January 1992, Rev 1.5 — **ships inside the app**: press **`h`** and scroll to the DMA2 section. That embedded copy is the one you can rely on; the `DMA.txt` / `DMA2.txt` files are local reference material and are not tracked in the repository.
 
 The parts that matter when editing sprites:
 

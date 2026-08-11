@@ -34,7 +34,10 @@ Caused by: painting into previously transparent pixels at a row's edge, erasing 
 
 **This is why the checker exists.** A one-pixel highlight added to the outer edge of a shoulder changes nothing you can see and breaks every sprite after it in the ROM.
 
-The rules mirrored here come from `doc/load2/load2.c` and `doc/load2/zcom.c` in the repo.
+The rules mirrored here come from LOAD2's own `load2.c` and `zcom.c`. Those
+sources are reference material and are **not** in the repository — `doc/` is
+gitignored, so the paths cited in the code comments will not exist in a fresh
+clone.
 
 ## Reading the report
 
