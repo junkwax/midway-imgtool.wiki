@@ -1,10 +1,17 @@
+<!-- Generated from platform/ui_modals.cpp (g_help_text) by
+     tools/wiki/gen_keyboard_reference.py. Edits to the tables below
+     will be overwritten. Change the help text instead; the surrounding
+     prose lives in doc/wiki/Keyboard-Reference.{header,footer}.md. -->
+
 # Keyboard Reference
 
-The complete key list. The in-app version (`h`) ships with your binary — if the two ever disagree, trust that one.
+The tables below are generated from the in-app help (`h`), which ships inside
+your binary — so this page and the app cannot disagree.
 
 ## Context-sensitive keys
 
-Several keys change meaning depending on state. These are the ones that surprise people:
+Several keys change meaning depending on state. These are the ones that
+surprise people:
 
 | Key | Normally | But when… |
 |---|---|---|
@@ -16,7 +23,8 @@ Several keys change meaning depending on state. These are the ones that surprise
 | `Arrows` | Navigate the image list | **After Paste as New Sprite or a canvas resize** → nudge art inside the canvas |
 | `Up`/`Down`/`PgUp`/`PgDn` | Navigate the image list | **Palette list clicked last** → navigate palettes |
 
----
+Pressing a tool's key a second time toggles it back off.
+
 
 ## File
 
@@ -33,7 +41,7 @@ Several keys change meaning depending on state. These are the ones that surprise
 
 | Key | Action |
 |---|---|
-| `Ctrl+Z` | Undo — paint, anipoint, hitbox, palette |
+| `Ctrl+Z` | Undo (paint stroke, anipoint, hitbox, palette ops) |
 | `Ctrl+Y` | Redo |
 | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / Cut / Paste |
 | `Ctrl+Shift+C` | Copy selection to a new sprite |
@@ -42,11 +50,11 @@ Several keys change meaning depending on state. These are the ones that surprise
 | `Ctrl+A` | Select all |
 | `Ctrl+D` | Deselect |
 | `Ctrl+Shift+I` | Invert selection |
-| `Del` / `Backspace` | Clear pixels inside an active selection |
-| `Arrows` | Nudge art inside its canvas after paste-as-new or resize (`Shift` = 10 px, `Esc` to stop) |
-| `Ctrl+J` | Duplicate image, or duplicate the floating paste |
-| `Ctrl+E` | Merge Down — commit floating paste in place |
-| `Ctrl+T` | Free Transform the floating paste (scale / rotate) |
+| `Del` / `Backspace` | Clear the pixels inside an active selection |
+| `Arrows` | After Paste as New Sprite or a canvas resize, nudge the art inside its canvas (Shift = 10px; Esc to stop) |
+| `Ctrl+J` | Duplicate image (or duplicate floating paste) |
+| `Ctrl+E` | Merge Down: commit floating paste in place |
+| `Ctrl+T` | Free Transform floating paste (scale / rotate) |
 | `H` / `V` | Flip floating paste horizontally / vertically |
 | `L` | Drop floating paste to a non-destructive sprite layer |
 
@@ -54,90 +62,90 @@ Several keys change meaning depending on state. These are the ones that surprise
 
 | Key | Action |
 |---|---|
-| `Space` | Mark / unmark current image |
-| `M` (shift) | Set all marks |
-| `m` | Clear all marks |
-| `Del` | Delete image — image list active, no selection up |
+| `Space` | Mark / Unmark current image |
+| `Shift+M` | Set all marks (typed as "M") |
+| `M` | Clear all marks (typed as "m") |
+| `Del` | Delete image when image list is active and no selection is up (a selection gets cleared instead) |
 | `Shift+Del` | Delete image from anywhere |
 | `Ctrl+R` | Rename current image |
-| `Ctrl+P` | Add / remove point table on current image |
-| `Alt+PgUp` / `Alt+PgDn` | Move current image up / down (or drag a row onto another) |
-| `Tab` | Swap image lists 1 and 2 |
+| `Ctrl+P` | Add / Remove point table on current image |
+| `Alt+PgUp` / `Alt+PgDn` | Move current image up / down in the list (or drag a row onto another to move it there) |
+| `Tab` | Swap image lists (lists 1 and 2) |
 | `;` | Least-squares size reduce on marked |
 
-## Tools
+## Tools (toolbar shortcuts)
 
-| Key | Tool |
+| Key | Action |
 |---|---|
-| `P` | Pencil — paint at current color |
-| `G` | Paint Bucket — fill contiguous area |
-| `V` | Variant Paint — target-palette-only color over opaque pixels |
-| `R` | Marquee — rectangular selection |
-| `W` | Magic Wand (`Ctrl`-click adds) |
+| `P` | Pencil - paint at current color |
+| `G` | Paint Bucket - fill contiguous area |
+| `V` | Variant Paint - target-palette-only color over opaque pixels |
+| `R` | Marquee - rectangular selection |
+| `W` | Magic Wand (Ctrl-click adds) |
 | `L` | Lasso |
-| `I` | Eyedropper — pick color from canvas |
-| `E` | Smart Eraser — chroma-key remove with tolerance |
-| `C` | Clone Stamp — `Alt`+click anchors the source |
-| — | Smart Remap, Blur, Smudge, Content-Aware Erase — toolbar buttons, no key |
+| `I` | Eyedropper - pick color from canvas |
+| `E` | Smart Eraser - chroma-key remove with tolerance |
+| `C` | Clone Stamp - Alt+click anchors the source |
+| (no shortcut) | Smart Remap, Blur, Smudge, Content-Aware Erase (toolbar buttons) |
 
-Pressing a tool's key again toggles it off.
-
-## Brush
-
-Only while Pencil or Variant Paint is active:
+## Brush-specific (only fire while Pencil or Variant Paint is active)
 
 | Key | Action |
 |---|---|
 | `[` / `]` | Shrink / grow brush radius (1..16) |
 
-## Palette
-
-Only when **no** paint tool is active:
+## Palette (only fire when no paint tool is active)
 
 | Key | Action |
 |---|---|
 | `[` | Set palette for marked images |
 | `]` | Set palette for current image |
-| `Shift+8` (`*`) | Merge marked palettes into selected |
+| `Shift+8 (*)` | Merge marked palettes |
 | `Shift+R` | Rename selected palette |
-| `Del` | Delete selected palette, when the palette list is active |
+| `Del` | Delete selected palette when palette list is active |
 
-`*` is read as a typed character, not a physical key, so it works on non-US keyboard layouts.
-
-## Timeline & animation
+## Timeline / Anim
 
 | Key | Action |
 |---|---|
 | `K` | Toggle timeline play / stop |
-| `Left` / `Right` | Step previous / next animation frame |
+| `Left` / `Right` | Step prev / next animation frame |
 | `Ctrl+Left` / `Ctrl+Right` | Move current timeline frame earlier / later |
-| `Ctrl`-click frames | Pair two frames — Play and `Left`/`Right` advance both |
+| `Hold` | Set extra base ticks before the current frame advances |
+| Ctrl-click frames | Pair two frames; Play/Left/Right advances both |
+| Drag paired sprite | Move sprite by editing its anipoint; lock Back/Front to protect it |
+| Auto Anipts | With a paired frame locked, align the sequence by sprite sizes |
+| World Marked | Play marked animations from up to ten IMG rows together |
+| World Sequence | On-canvas Pause/Refresh plus per-frame delay thumbnails |
+| Split Row | Move the selected World Sequence entry onward to a new row |
+| Auto Y | Bulk Show@/Hide@ plus per-entry vX/vY until a Y line is crossed |
+| `Eye` / `Borders` | Hide individual World rows, or all sprite bounds |
+| `Bounds` | Green 400x254 safe, yellow X-clipped, red vertical/bad anchor |
+| Dummy Body | Adds stock *DECAP1-7 body fall as an editable sync lane |
+| World Left / Right | Pause and scrub all marked-row sequences together |
 
-Non-key controls worth knowing: **Hold** (extra base ticks before the frame advances), **Auto Anipts**, **World Marked**, **World Sequence**, **Split Row**, **Auto Y**, **Eye/Borders**, **Dummy Body**, **World Left/Right**. See [World View](World-View).
-
-## View & help
+## View / Help
 
 | Key | Action |
 |---|---|
 | `Ctrl+=` / `Ctrl+-` | Zoom in / out |
 | `Ctrl+0` | Fit sprite to canvas |
-| `H` | Show help |
+| `H` | Show this help |
 | `F9` | Debug info popup |
-| `Esc` | Cancel current action |
-
-`Ctrl+Shift+=` and the keypad `+` / `-` / `0` also work for zoom.
 
 ## Mouse on canvas
 
-| Input | Action |
+| Key | Action |
 |---|---|
 | Mouse wheel | Scroll vertically |
-| `Ctrl` + wheel | Zoom from canvas center |
-| Middle-drag | Pan |
-| `Space` + left-drag | Pan (Photoshop hand tool) |
-| Right-click | Eyedrop, in any tool mode |
-| Left-drag from a blank area | Start a marquee selection |
-| `Shift` + left-click | Flood fill, when no select tool is active |
+| `Ctrl + mouse wheel` | Zoom in / out from canvas center |
+| Middle drag | Pan |
+| `Space + left drag` | Pan (Photoshop hand-tool style) |
+| `Right-click` | Eyedrop (any tool mode) |
+| Blank left-drag | Starts marquee selection from transparent pixels |
+| `Shift + left-click` | Flood fill (when no select tool active) |
+
+---
 
 ## MK2 strike-table panel
 
@@ -146,3 +154,22 @@ Non-key controls worth knowing: **Hold** (extra base ticks before the frame adva
 | `Ctrl+Z` / `Ctrl+Shift+Z` | Undo / redo, while the panel has focus |
 
 Its undo history is separate from the IMG's.
+
+## Notes
+
+`*` is read as a typed character rather than a physical key, so palette merge
+works on non-US keyboard layouts.
+
+`Ctrl+Shift+=` and the keypad `+` / `-` / `0` also work for zoom.
+
+Timeline controls that are not keys — **Hold**, **Auto Anipts**, **World
+Marked**, **World Sequence**, **Split Row**, **Auto Y**, **Eye/Borders**,
+**Dummy Body**, **World Left/Right** — are covered in
+[World View](World-View).
+
+---
+
+*This page is generated from `platform/ui_modals.cpp`. To correct a shortcut,
+edit the help text there rather than this page — a wiki edit to the generated
+tables will be overwritten on the next push. The prose sections come from
+`doc/wiki/Keyboard-Reference.header.md` and `.footer.md`.*
