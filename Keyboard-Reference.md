@@ -43,7 +43,7 @@ Pressing a tool's key a second time toggles it back off.
 |---|---|
 | `Ctrl+Z` | Undo (paint stroke, anipoint, hitbox, palette ops) |
 | `Ctrl+Y` | Redo |
-| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / Cut / Paste |
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / Cut / Paste (a whole copied sprite pastes as a new sprite; Edit > Paste into Sprite overrides) After a click in the Palettes list, Ctrl+C / Ctrl+V copy and paste whole palettes (marked ones, else the selected) |
 | `Ctrl+Shift+C` | Copy selection to a new sprite |
 | `Ctrl+Shift+X` | Cut selection to a new sprite |
 | `Ctrl+Shift+V` | Paste clipboard as a new sprite |
@@ -88,7 +88,7 @@ Pressing a tool's key a second time toggles it back off.
 | `C` | Clone Stamp - Alt+click anchors the source |
 | (no shortcut) | Smart Remap, Blur, Smudge, Content-Aware Erase (toolbar buttons) |
 
-## Brush-specific (only fire while Pencil or Variant Paint is active)
+## Smudge or Content-Aware Erase is active)
 
 | Key | Action |
 |---|---|
